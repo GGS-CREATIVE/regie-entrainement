@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Régie du culte · Entraînement</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=mxwas74x">
+<link rel="stylesheet" href="app.css?v=mxwas74x">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="emb" style="width:32px;height:32px"><img src="assets/emblem.png" alt=""></div>
+    <button id="culteBtn" title="Ouvrir, créer ou télécharger un culte"><span class="t1" id="titre"></span><span class="t2"><span id="date"></span> · <span id="saveSt">…</span></span><span class="chev">▾</span></button>
+    <nav class="tabs">
+      <button class="tab on" data-v="culte">Culte</button>
+      <button class="tab" data-v="prep">Préparer <span class="bdg" id="prepBadge"></span></button>
+      <button class="tab" data-v="vmix">Points vMix</button>
+    </nav>
+    <div class="clock"><div class="h" id="clock">--:--:--</div><div class="s" id="clockS"></div></div>
+    <div class="tmr off" id="tmr"><div><div class="tn" id="tmrN">Minuteur du moment</div><div class="tv" id="tmrV">--:--</div></div><div class="tb"><button id="tPause" title="Pause">❚❚</button><button id="tPlus" title="Une minute de plus">+1</button><button id="tReset" title="Repartir de zéro">↺</button></div></div>
+    <button class="btn" id="crBtn" title="Noter un problème, voir le compte rendu (F2)">Noter</button>
+    <button class="btn" id="openRet"><span class="dot off" id="retDot"></span>Ouvrir le retour</button>
+    <button class="btn" id="openProj"><span class="dot off" id="projDot"></span>Ouvrir le projecteur</button>
+  </header>
+
+  <!-- ============ CULTE ============ -->
+  <section class="view on" id="v-culte">
+    <aside class="left" id="deroule"></aside>
+    <div class="right">
+      <div class="cherche">
+      <div class="searchwrap">
+        <div class="search"><span class="ic"></span><input id="q" placeholder="Verset : jn 3 16, psaume 23…" aria-label="Chercher un verset" autocomplete="off" spellcheck="false"><div class="vxl" aria-live="polite"><i id="vxN"></i><span id="vxT"></span></div><button class="vxb" id="vxBtn" hidden aria-pressed="false" aria-label="Chercher un verset à la voix" title="Chercher à la voix : garde V enfoncée, dis « Jean 3 verset 16 », relâche"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="kbd">V</span></button><div class="versel" id="verSel"></div><span class="kbd">/</span></div>
+        <div class="drop" id="drop"></div>
+      </div>
+      <div class="searchwrap chw">
+        <div class="search"><span class="note" aria-hidden="true">♪</span><input id="qc" placeholder="Chant : titre ou paroles" aria-label="Chercher un chant" autocomplete="off" spellcheck="false"><span class="kbd">F3</span></div>
+        <div class="drop" id="dropc"></div>
+      </div>
+      </div>
+      <div class="mons">
+        <div>
+          <div class="mhead"><span class="dot gold"></span><span class="lab" style="color:var(--goldlt)">Aperçu</span><span class="knd" id="prevK"></span><span class="r" id="prevLab"></span></div>
+          <div class="mon" id="monPrev"></div>
+          <div class="mbtns"><button class="btn pri" id="send">Envoyer au projecteur <span class="kbd">Entrée</span></button></div>
+        </div>
+        <div>
+          <div class="mhead"><span class="dot live"></span><span class="lab" style="color:#F08A90">À l'antenne</span><span class="knd" id="liveK"></span><span class="r" id="liveLab"></span></div>
+          <div class="mon live" id="monLive"></div>
+          <div class="mbtns">
+            <button class="btn" id="bPrev" style="flex:.5">‹ <span class="kbd">←</span></button>
+            <button class="btn" id="bNext" style="flex:.5"><span class="kbd">→</span> ›</button>
+            <button class="btn" id="bBlack">Écran noir <span class="kbd">B</span></button>
+            <button class="btn" id="bLogo">Logo <span class="kbd">L</span></button>
+            <button class="btn" id="bCd" title="Compte à rebours avant le culte">Décompte</button>
+            <button class="btn" id="bClear">Effacer <span class="kbd">Échap</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="row2">
+        <div class="boxp" id="bgBox"><div class="lab" style="display:flex;align-items:center">Fond<button class="linkb" id="styBtn">Style du texte ›</button></div><div class="thumbs" id="themes"></div><div class="bgopts" id="bgOpts"></div><div class="bghint">Glisse une photo ou une vidéo ici</div></div>
+        <div class="boxp"><div class="lab">Taille du texte à l’écran</div><div class="sizes" id="sizes"></div></div>
+        <div class="boxp"><div class="lab">Écran retour · scène</div><div class="retrow"><div class="retmini" id="retMini"></div><div class="msgb"><input id="msgIn" placeholder="Message au pasteur ou à la chorale… (Entrée)"><div class="msgps"><button class="msgp">Encore 5 minutes</button><button class="msgp">Il faut conclure</button><button class="msgp">Micro coupé</button><button class="msgp">On passe au chant suivant</button></div><div class="msgnow"><span id="msgNow"></span><button class="linkb" id="msgClr">Retirer</button></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRÉPARER ============ -->
+  <section class="view" id="v-prep">
+    <div class="dropz" id="dropz">
+      <div class="dz-ic">⇩</div>
+      <div><div class="dz-a">Déposer les documents de dimanche</div><div class="dz-b">Programme, enseignement, prières, annonces : Word, PDF, PowerPoint ou texte. Tu vérifies avant que ça entre dans le culte. Pour un message WhatsApp, copie-le et colle-le ici (Cmd+V).</div></div>
+      <button class="btn" id="bibBtn">Bibliothèque de chants</button><button class="btn" id="waBtn">Coller un texte</button><button class="btn" id="dropb">Choisir des fichiers</button><input type="file" id="dropf" multiple accept=".wcib,.docx,.txt,.pdf,.pptx,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm" hidden>
+    </div>
+    <div class="docs" id="docs"></div>
+    <div class="panel progp" id="progPanel"></div>
+    <div class="panel annp" id="annPanel" style="display:none"></div>
+    <div class="cols">
+      <div class="panel" id="refsPanel"></div>
+      <div class="panel" id="trPanel"></div>
+    </div>
+  </section>
+
+  <!-- ============ VMIX ============ -->
+  <section class="view" id="v-vmix">
+    <div>
+      <div class="vlab">Aperçu du bandeau</div>
+      <div class="mon" id="vmixMon" style="border-radius:2px"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="vbtn" id="vPrev">◀ Précédent</button><button class="vbtn" id="vNext">Suivant ▶</button>
+        <button class="vbtn o" id="vOv">Bandeau affiché</button>
+        <button class="vbtn g" id="vCsv" style="margin-left:auto">Télécharger pour vMix</button>
+      </div>
+      <div class="vnote"><b>Dans vMix</b> : clic droit sur le bandeau, Title Editor. Clique sur <b>Effacer</b> pour enlever les anciens points, puis <b>Importer</b> et choisis le fichier. Enregistre ensuite la session. <span id="vOu"></span></div>
+      <div class="vnote">L’équipe a changé les logos du bandeau ? Dans le Title Editor, clique sur <b>Export</b>, puis donne ce fichier ici. <label class="vbtn" style="margin-top:8px">Reprendre les logos<input type="file" id="vMod" accept=".csv" hidden></label></div>
+    </div>
+    <div>
+      <div class="vlab">Liste du bandeau · <span id="vCount"></span></div>
+      <div class="dsbox"><table class="ds"><thead><tr><th>N°</th><th>Français</th><th>English</th></tr></thead><tbody id="vRows"></tbody></table></div>
+      <div class="vhelp">Clique sur un texte pour le raccourcir : seul le bandeau change. Orange : trop long ou manquant. Un titre vidé rattache ses points à la partie d’avant.</div>
+    </div>
+  </section>
+
+  <footer class="bar" id="bar">
+    <span><span class="kbd">↑ ↓</span>déroulé</span><span><span class="kbd">Entrée</span>envoyer</span><span><span class="kbd">← →</span>diapo</span>
+    <span><span class="kbd">/</span>verset</span><span><span class="kbd">F3</span>chant</span><span><span class="kbd">B</span>noir</span><span><span class="kbd">L</span>logo</span><span><span class="kbd">R</span>refrain</span>
+    <span style="margin-left:auto" id="verBar"></span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="bible.js?v=mxwas74x"></script>
+<script src="search.js?v=mxwas74x"></script>
+<script src="data.js?v=mxwas74x"></script>
+<script src="chants.js?v=mxwas74x"></script>
+<script src="qr.js?v=mxwas74x"></script>
+<script src="app.js?v=mxwas74x"></script>
+</body>
+</html>
